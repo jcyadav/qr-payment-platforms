@@ -14,7 +14,8 @@ class UserSeeder extends Seeder
         User::create([
             'name' => 'Admin',
             'email' => 'admin@test.com',
-            'password' => Hash::make('password'),
+            'password' => Hash::make('admin123'),
+            'role' => 'admin',
         ]);
 
         // Cashier
@@ -22,7 +23,16 @@ class UserSeeder extends Seeder
             'branch_id' => 1,
             'name' => 'Cashier',
             'email' => 'cashier@test.com',
-            'password' => Hash::make('password'),
+            'password' => Hash::make('cashier123'),
+            'role' => 'cashier',
+        ]);
+
+        // Customer
+        User::create([
+            'name' => 'Customer',
+            'email' => 'customer@test.com',
+            'password' => Hash::make('customer123'),
+            'role' => 'customer',
         ]);
     }
 }

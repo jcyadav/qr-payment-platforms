@@ -1,42 +1,29 @@
-import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import { useState } from "react";
 import api from "../../services/api";
 
 function PayPage() {
 
     const { sessionId } = useParams();
 
-    const [payment, setPayment] = useState(null);
-
-    useEffect(() => {
-
-        load();
-
-    }, []);
-
-    const load = async () => {
-
-        const response =
-            await api.get(
-                "/pay/" + sessionId
-            );
-
-        setPayment(response.data);
-
-    };
+    const [paid, setPaid] = useState(false);
 
     const payNow = async () => {
 
-        await api.post(
-            "/pay-success/" + sessionId
-        );
+        try {
 
-        alert("Payment Successful");
+            await api.post(
+                "/pay-success/" + sessionId
+            );
 
+            setPaid(true);
+
+        } catch (e) {
+
+            console.log(e);
+
+        }
     };
-
-    if (!payment)
-        return <h3>Loading...</h3>;
 
     return (
 
@@ -44,35 +31,34 @@ function PayPage() {
 
             <div className="card shadow">
 
-                <div className="card-body">
+                <div className="card-body text-center">
 
-                    <h2>
-                        {payment.restaurant}
-                    </h2>
+                    <h2>Dummy Payment Gateway</h2>
 
                     <hr />
 
-                    <h4>
-                        Branch :
-                        {payment.branch}
-                    </h4>
+                    {
+                        !paid ? (
 
-                    <h3>
-                        ₹
-                        {payment.amount}
-                    </h3>
+                            <button
+                                className="btn btn-success btn-lg"
+                                onClick={payNow}
+                            >
+                                Pay Now
+                            </button>
 
-                    <p>
-                        Ref :
-                        {payment.reference}
-                    </p>
+                        ) : (
 
-                    <button
-                        className="btn btn-success"
-                        onClick={payNow}
-                    >
-                        Pay Now
-                    </button>
+                            <div>
+
+                                <h3 className="text-success">
+                                    Payment Successful
+                                </h3>
+
+                            </div>
+
+                        )
+                    }
 
                 </div>
 
@@ -81,7 +67,6 @@ function PayPage() {
         </div>
 
     );
-
 }
 
 export default PayPage;
